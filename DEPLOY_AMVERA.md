@@ -21,6 +21,7 @@ Set these in the application's Variables section. Store passwords and API tokens
 | `DB_USER` | PostgreSQL username |
 | `DB_PASSWORD` | PostgreSQL password (secret) |
 | `TELEGRAM_BOT_TOKEN` | Bot token (secret) |
+| `TELEGRAM_CHAT_ID` | Your numeric Telegram chat ID; this owner account gets unlimited searches |
 | `TELEGRAM_PUBLIC_BETA` | `true` to let anyone use the beta; the app applies its built-in request limit |
 | `AI_ENABLED` | `true` |
 | `AI_API_KEY` | AI provider key (secret) |
@@ -29,7 +30,7 @@ Set these in the application's Variables section. Store passwords and API tokens
 
 Use the internal PostgreSQL domain shown in the database service's Amvera dashboard (typically `cnpg-<database-project>-rw`). Do not expose PostgreSQL publicly for the app connection.
 
-Optional variables: `HH_ACCESS_TOKEN` and `HH_USER_AGENT` for the HeadHunter source; `TELEGRAM_ALLOWED_CHAT_IDS` to restrict access instead of public beta; `TELEGRAM_CHAT_ID` for the configured default chat.
+Optional variables: `HH_ACCESS_TOKEN` and `HH_USER_AGENT` for the HeadHunter source; `TELEGRAM_ALLOWED_CHAT_IDS` to restrict access instead of public beta; `AI_BASE_URL` and `TAVILY_BASE_URL` to use alternate providers.
 
 ## 3. Deploy and configure Telegram
 
