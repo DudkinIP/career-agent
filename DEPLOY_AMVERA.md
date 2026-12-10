@@ -5,7 +5,7 @@ This deployment uses one Amvera Docker application and one managed PostgreSQL se
 ## 1. Create the services
 
 1. Create a PostgreSQL service in Amvera. Choose PostgreSQL 17 and keep the application and database in the same region.
-2. Create a Docker application from the public GitHub repository `DudkinIP/career-agent`, branch `master`.
+2. Create a Docker application. In its Repository tab, connect the public GitHub repository `DudkinIP/career-agent` and select the `master` branch. Follow Amvera's displayed GitHub webhook instructions; the webhook secret is entered directly in the provider dashboards and must not be shared in chat.
 3. Choose an application size with at least 512 MB RAM. The Docker build uses the repository's `Dockerfile`; `amvera.yaml` configures the HTTP container port.
 4. In the application settings, enable an Amvera domain with HTTPS.
 
