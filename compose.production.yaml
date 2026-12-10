@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: career_agent
+      POSTGRES_USER: career_agent
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U career_agent -d career_agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  career-agent:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      PORT: 8080
+      DB_URL: jdbc:postgresql://postgres:5432/career_agent
+      DB_USER: career_agent
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - app-logs:/app/logs
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      CAREER_DOMAIN: ${CAREER_DOMAIN:?Set CAREER_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  postgres-data:
+  app-logs:
+  caddy-data:
+  caddy-config:

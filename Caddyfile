@@ -1,0 +1,9 @@
+{$CAREER_DOMAIN} {
+	handle /miniapp/* {
+		reverse_proxy career-agent:8080
+	}
+
+	handle {
+		respond "Not found" 404
+	}
+}

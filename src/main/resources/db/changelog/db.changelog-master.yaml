@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-personal-search
+      author: career-agent
+      changes:
+        - sqlFile:
+            path: 001-personal-search.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 002-telegram-profile
+      author: career-agent
+      changes:
+        - sql:
+            sql: CREATE TABLE telegram_profile (chat_id BIGINT PRIMARY KEY, profile_id VARCHAR(36) NOT NULL REFERENCES search_profile(id))
+  - changeSet:
+      id: 003-telegram-beta
+      author: career-agent
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE telegram_profile ADD COLUMN searches_used INTEGER NOT NULL DEFAULT 0 CHECK (searches_used BETWEEN 0 AND 2);
+              CREATE TABLE telegram_resume (
+                chat_id BIGINT NOT NULL REFERENCES telegram_profile(chat_id),
+                profile_id VARCHAR(36) NOT NULL REFERENCES search_profile(id),
+                position INTEGER NOT NULL,
+                PRIMARY KEY (chat_id, profile_id),
+                UNIQUE (chat_id, position)
+              );
+              INSERT INTO telegram_resume(chat_id, profile_id, position)
+              SELECT chat_id, profile_id, 1 FROM telegram_profile;

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareerAgent</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="brand">CareerAgent</span><span id="attempts"></span></header>
+    <p id="status" role="status">Подключаемся к Telegram…</p>
+    <nav aria-label="Разделы">
+      <button data-view="resume" aria-pressed="true">Резюме</button>
+      <button data-view="vacancies" aria-pressed="false">Вакансии</button>
+    </nav>
+    <section id="resume" class="panel" hidden>
+      <div class="row"><h1>Резюме</h1><button id="new" class="secondary">Добавить</button></div>
+      <label>Активное резюме<select id="resumes"></select></label>
+      <p id="profileState" class="muted"></p>
+      <p id="goal"></p><details id="profileDetails"><summary>Данные профиля</summary><p id="profile"></p></details>
+      <form id="pdf"><label>Загрузить PDF<input name="file" type="file" accept=".pdf,application/pdf" required></label>
+        <button class="secondary">Прочитать резюме</button></form>
+      <form id="message"><label>Уточнить опыт и цель<textarea name="text" rows="3" maxlength="4000" required></textarea></label>
+        <button class="secondary">Обновить профиль</button></form>
+      <label>География<select id="region">
+        <option value="" disabled>По профилю</option><option value="RUSSIA">Россия</option>
+        <option value="ABROAD">За пределами России</option><option value="ANY">Везде</option>
+      </select></label>
+      <form id="city"><label>Город в России<input name="city" maxlength="100" placeholder="Например, Казань"></label>
+        <button class="secondary">Сохранить город</button></form>
+      <button id="confirm" class="primary">Подтвердить резюме</button>
+    </section>
+    <section id="vacancies" hidden>
+      <div class="row"><h1>Вакансии</h1><button id="search" class="primary">Искать</button></div>
+      <p id="results" class="muted"></p>
+      <div id="cards"></div>
+    </section>
+  </main>
+</body>
+</html>

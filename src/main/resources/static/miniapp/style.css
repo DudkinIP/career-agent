@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light dark;
+  --page: var(--tg-theme-secondary-bg-color, #edf0eb);
+  --card: var(--tg-theme-bg-color, #fffefa);
+  --text: var(--tg-theme-text-color, #202820);
+  --muted: var(--tg-theme-hint-color, #646d64);
+  --accent: var(--tg-theme-button-color, #275d49);
+  --on-accent: var(--tg-theme-button-text-color, #fff);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 44rem; margin: auto; padding: 1rem 1rem 2.5rem; }
+header, .row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+header { padding: .5rem 0 1rem; border-bottom: 1px solid color-mix(in srgb, var(--text) 15%, transparent); }
+.brand { font-size: 1.3rem; font-weight: 800; letter-spacing: -.05em; }
+#attempts, .muted, #status { color: var(--muted); font-size: .9rem; }
+#status:empty { display: none; }
+nav { display: flex; gap: .5rem; margin: 1rem 0; }
+nav button { flex: 1; background: var(--card); color: var(--text); }
+nav button[aria-pressed="true"], .primary { background: var(--accent); color: var(--on-accent); }
+button, .link { font: inherit; font-weight: 650; border: 0; border-radius: .65rem; padding: .65rem .85rem; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+.secondary, .link { background: var(--page); color: var(--text); }
+.link { display: inline-block; text-decoration: none; }
+.panel, article { background: var(--card); border-radius: 1rem; padding: 1rem; margin: .75rem 0; }
+h1, h2 { margin: 0; letter-spacing: -.035em; line-height: 1.18; }
+h1 { font-size: 1.55rem; }
+h2 { font-size: 1.17rem; }
+label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 650; margin: .85rem 0; }
+input, select, textarea { width: 100%; min-width: 0; font: inherit; color: var(--text); background: var(--page); padding: .65rem; border: 1px solid transparent; border-radius: .5rem; }
+textarea { resize: vertical; }
+form { margin-bottom: 1rem; }
+summary { cursor: pointer; }
+article p, #profile { white-space: pre-wrap; overflow-wrap: anywhere; }
+article details { margin-top: .7rem; }
